@@ -38,7 +38,10 @@ cargo install --locked stellar-cli --features opt
 git clone https://github.com/YOUR_ORG/soroban-payroll.git
 cd soroban-payroll
 
-# Build all contracts
+# Build all contracts (native, for tests)
+cargo build
+
+# Build all contracts to WASM
 cargo build --target wasm32-unknown-unknown --release
 
 # Run all tests
@@ -51,23 +54,31 @@ cargo test
 
 ```
 soroban-payroll/
+├── Cargo.toml              # Workspace root
 ├── contracts/
-│   ├── payroll/        # Freelancer & contractor one-time/batch payments
-│   ├── recurring/      # Recurring salary with schedule management
-│   └── remittance/     # Cross-border transfer with corridors & fees
-├── docs/               # Architecture guides & Wave issues
-├── scripts/            # Deploy & interaction scripts
+│   ├── payroll/            # Freelancer & contractor one-time/batch payments
+│   │   ├── Cargo.toml
+│   │   └── src/lib.rs
+│   ├── recurring/          # Recurring salary with schedule management
+│   │   ├── Cargo.toml
+│   │   └── src/lib.rs
+│   └── remittance/         # Cross-border transfer with corridors & fees
+│       ├── Cargo.toml
+│       └── src/lib.rs
+├── docs/
+│   └── WAVE_ISSUES.md      # Pre-written GitHub issues for Wave contributors
 └── .github/
-    └── workflows/      # CI/CD pipelines
+    └── workflows/
+        └── ci.yml          # CI: build, test, lint
 ```
 
 ---
 
 ## 🌍 Use Cases
 
-- **Freelancers** — Get paid instantly in USDC or XLM on milestone completion
-- **Employers** — Set up recurring payroll that executes automatically each period
-- **Remittance** — Send money across borders with transparent, low fees on Stellar
+- **Freelancers** — Get paid instantly in USDC or XLM on milestone completion via `create_payment` + `release_payment`.
+- **Employers** — Set up recurring payroll with `create_schedule`; keeper bots call `execute_payment` each period automatically.
+- **Remittance** — Send money across borders through registered corridors with transparent, low fees settled on Stellar.
 
 ---
 
@@ -75,7 +86,8 @@ soroban-payroll/
 
 This project is part of the **Stellar Wave Program** on [Drips](https://www.drips.network/wave/stellar). Contributors earn rewards by resolving tagged issues during Wave sprints.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and PR guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and PR guidelines.  
+See [docs/WAVE_ISSUES.md](docs/WAVE_ISSUES.md) for ready-to-open bounty issues.
 
 ---
 
